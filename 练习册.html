@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCONLESS 入门练习册 · V352 与 ST4251B05-2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#192e37;font:16px/1.8 "Microsoft YaHei",system-ui,sans-serif}header{background:#12333b;color:white;padding:27px max(5vw,calc((100% - 1100px)/2))}header small{color:#aae2d2;letter-spacing:1px}h1{font-size:clamp(25px,4vw,36px);line-height:1.3;margin:6px 0}header div{font-size:14px;color:#d0e7e7}main{max-width:1150px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;padding:28px 24px;margin:auto}aside{align-self:start;position:sticky;top:12px}button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border-radius:9px;background:white;border:1px solid #c6d5d4;padding:7px 14px}button:hover{background:#eef8f4}button:disabled{opacity:.38;cursor:default}nav button{font-size:14px;display:block;text-align:left;width:100%;border:0;background:transparent;padding:7px 9px}button[aria-current],.go{background:#12655e;color:white}.go:hover{background:#094e4a}nav span{float:right}aside label,.tag,small{font-size:13px;color:#45666b}progress{display:block;accent-color:#177968;width:100%;height:10px;margin:8px 0 13px}article{padding:clamp(16px,3vw,34px);background:white;border:1px solid #dbe2df;border-radius:16px;overflow-wrap:anywhere}h2{font-size:clamp(21px,3vw,28px);line-height:1.45;margin:4px 0 12px}h3{font-size:17px;margin:22px 0 6px}p{margin:7px 0 12px}.key,.lab,details{padding:15px 18px;border-radius:10px;background:#eef6f3;margin:14px 0}.key{border-left:4px solid #1e8579}strong,a,.tag{color:#0a635c}.lab{background:#f1f5fa}.lab strong{color:#244d7f}details{background:#f8f4e8}summary{cursor:pointer;font-weight:bold}details p{margin-bottom:0}.answer{display:block;width:100%;text-align:left;margin:7px 0}.answer[aria-pressed=true]{border-color:#2a646b;background:#e5f2f4}.feedback{font-size:15px;color:#92460c}.pass{color:#0b6853}.bottom{display:flex;justify-content:space-between;gap:12px;margin-top:24px}code{font-size:.95em;background:#eef2f4;padding:2px 4px}textarea{resize:vertical;display:block;width:100%;min-height:95px;padding:10px;border:1px solid #b8cdcb;border-radius:8px}.muted{color:#52686f;font-size:14px}.ref{border-top:1px solid #dbe2df;margin-top:24px;padding-top:12px;font-size:14px}a{margin-right:9px}#select{display:none}#review{margin-top:10px;font-size:14px}footer{margin:12px 0 20px;font-size:13px;color:#52686f}.wire{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;text-align:center;margin:10px 0}.wire div{background:#dfede9;border-radius:5px;padding:4px 0}.wire b{display:block;font-size:18px}.wire small{color:#34595e}.wire .blank{background:#e4e6e9;color:#59616b}.wire .mark{box-shadow:inset 0 0 0 2px #b3591a}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.row button[aria-pressed=true]{background:#244d7f;color:white}.row select{padding:5px 8px}.row label{font-size:14px}output{display:block;margin-top:10px;font-weight:bold}.step{display:grid;grid-template-columns:75px repeat(3,1fr);gap:5px;align-items:center;margin:7px 0;text-align:center}.step div{padding:5px 0;background:#e1e7ed;color:#4d6073;border-radius:5px}.step .now{background:#13635c;color:white}.step .done{background:#c7e2d9;color:#18493d}#saves{display:block;line-height:1.6;margin:9px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d27829;outline-offset:2px}
+@media(max-width:820px){main{display:block;padding:14px}aside{position:static;margin-bottom:12px}nav{display:none}#select{display:block;width:100%}#review{margin-top:8px}progress{margin:5px 0}header{padding:20px}#saves{font-size:12px}.lab{padding:12px}.wire{font-size:13px}.wire b{font-size:15px}}
+</style>
+<header><small>V352　 /　 ST4251B05-2 VER 2.4</small><h1>TCONLESS 入门练习册</h1><div>从一个子像素到独立核对一套屏参　·　12 课　·　每课约 25 分钟</div></header>
+<main><aside><a href="README.md">六周学习目录</a><br><label for="progress" id="score"></label><progress id="progress" max="24" value="0"></progress><nav aria-label="课程目录"></nav><select aria-label="课程目录" id="select"></select><button id="review">复习错题</button><small id="saves"></small></aside>
+<div><article id="lesson"></article><footer>本练习只做纸上推演和文件对照，不连接主板、写寄存器或修改原始文件。原始资料链接仅在本机配齐 local-materials 后可用，讲义和自测可独立使用。请勿根据示意值调压。</footer></div></main>
+<script>
+const refs={"S": ["屏规格书", "local-materials/01-规格书/ST4251B05-2 Product Spec Ver2.4 (T-con_less 印度版本)-20260928(1).pdf"], "G": ["海思点屏指南", "local-materials/01-规格书/TconLess 点屏指南.pdf"], "X": ["修正版 Excel", "local-materials/02-屏参/V352_CSOT_MLVDS_1p6p_fhd_43_05-2_261230-2.xlsx"], "O": ["旧版 Excel", "local-materials/02-屏参/V352_CSOT_MLVDS_1p6p_fhd_43_05-2_261230-1.xlsx"], "W": ["线序表", "local-materials/03-测量与接线/线序.xlsx"], "T": ["时序测试表", "local-materials/03-测量与接线/时序测试表.xlsx"], "V": ["电压对照表", "local-materials/03-测量与接线/KK.RV22C.855B.03机型TCON部分各组电压对照.xlsx"]};
+const lessons=[
+['一颗子像素','谁决定写到哪里，谁决定写入多少？',
+'先在纸上画一个十字。横线标 Gate，竖线标 Source，两线交会附近画一个开关和一个小电容。今天只研究这个开关。',
+'液晶电视的背光提供光。液晶层配合偏光片调节透过的光，彩色滤光片让各子像素呈现红、绿或蓝。一个 RGB 像素通常包含三个独立控制的子像素。|TFT 可以先当作一个小开关。Gate 扫描信号把它选通，Source 驱动器把数字灰度转换成列电压。开关导通时，子像素电容充电。关断后，电荷在一段时间内维持显示，之后需要刷新。|TCON 负责组织数据和时序。TCONLESS 把主要控制功能集成进主芯片，屏侧仍有列驱动和行扫描电路。屏玻璃上的列线与主板的 Mini-LVDS 线处在不同位置。',
+'关掉资料，画出数据经过的路径，再用另一种颜色画出控制开关的路径。解释为什么不需要同时选通所有行。',
+'数据从主芯片的 TCON 经 Mini-LVDS 到 Source 驱动器，变成列电压。扫描控制经过电平转换及屏上行驱动到 Gate。依次选通、写入、保持，就能让不同位置保存不同的灰度。',
+'S22 G12',
+[['负责把数字灰度转换为列电压的是谁？','Gate 扫描电路','Source 驱动器','背光',1,'Gate 管选通，背光提供光。列电压由 Source 驱动器产生。'],['第一行关断，第二行正在写入。理想情况下第一行会怎样？','保持之前的电荷一段时间','立即清零','自动复制第二行',0,'关断的 TFT 隔离了列线，保持能力让逐行刷新成为可能。']]],
+['线上传什么','一帧红色画面需要多少有效数据？',
+'把一幅画面拆成帧、行、像素、颜色分量和位。先带单位算，再看 Excel。',
+'帧是一幅完整图像。1920 × 1080 表示每行 1920 个可见像素、每帧 1080 个可见行。60 Hz 表示每秒 60 帧。|按本屏的 RGB 每分量 8 bit 算，红色可写作 (255,0,0)，白色是 (255,255,255)。每像素有 24 bit，即 3 字节。纯红时 G、B 仍占数据位置。|打开修正版 PANEL 的第 7～14 行。IntfType 的 2 对应 MLVDS，BitWidth 的 0 表示 8 bit。配置数字有时是选项编号。',
+'分别计算一行、一帧、每秒的有效图像字节数。为什么不宜直接用这个结果当作示波器上的串行速率？',
+'每行 5,760 字节，每帧 6,220,800 字节，每秒 373,248,000 字节。这里只计有效图像，实际接口还要看消隐、协议、时钟和并行路数。',
+'X S22',
+[['一行 1920 个 RGB 像素含多少个 8 bit 分量？','1920','3240','5760',2,'每像素含 3 个分量。'],['同样的格式换成纯黑图，接口中有效像素的个数如何变化？','降为零','保持不变','只剩三分之一',1,'像素值变为零，位置依然存在。']]],
+['选通与保持','1080 行图像为什么能对应 3240 条 Gate？',
+'分开数“画面里的行”和“屏上的扫描位置”。',
+'先想象简单屏幕，写一行只需选通一次。再看本屏 1D3G，部分子像素共用数据线，分三个 Gate 步骤写入一行的不同位置。D 指玻璃上的数据线，G 指栅极线。|在屏规格书第 22 页 6.4.1 找 G1 和 G3240，再看 COMBO 第 127 行 pxl_map_mod。数值 2 对应 1D3G。1080 × 3 得到 3240 个有效扫描位置。|下图只跟踪写入进度。A、B、C 表示三个步骤，不代表固定的红、绿、蓝三色，也不模拟真实 Gate 脉冲的重叠。',
+'把模型走到第 4 步。在纸上标出已经写完的图像行和正在写入的行。再试算一块 720 行的 1D2G 屏。',
+'第 1 行已完成三个步骤，第 2 行开始第一个步骤。720 行 × 2 得到 1440 个有效扫描位置，未计消隐、预充等。',
+'S22 X',
+[['这块屏的 3240 表示什么？','每行像素数','每帧有效 Gate 扫描位置数','刷新率',1,'图像仍然只有 1080 个可见行。'],['能把 Gate 的三个步骤直接命名为 R、G、B 吗？','可以，所有屏相同','只要有六对线就可以','需要看玻璃的连接和数据重排',2,'一组 Gate 实际连到哪些子像素，由具体面板结构决定。']]],
+['端口和六路数据','1 Port 6 Pair 中的 1 和 6 分别指什么？',
+'看第 22 页下半张接口图，先在纸上圈出 MCLK，再数 D0～D5。',
+'Port 是逻辑输出端口。这个端口使用六对数据差分线，每对含 P、N 两根导线，接收端比较两根线的电压差。这里一对数据线承载一路 Lane。另有一对时钟线。|图中的 D0～D2 依次给出 R1、G1、B1，D3～D5 给出 R2、G2、B2。每个分量用八位依次传输。下一组编号变为 3、4。这里只按接口时隙命名，玻璃上的物理位置还要看映射。|注意 D0 在数据开始前还承载 RST。要比较六路波形，必须先对齐同一段有效数据。不能仅因复位段不同就判坏。',
+'在模拟图上看第 2 组，依次读出 D1 和 D4。再去规格书从每个分量的 [0] 跟到 [7]。',
+'第 2 组的 D1 为 G3、D4 为 G4。这一组共 6 × 8 = 48 bit，由六路并行传送。每条 Lane 只串行发送其中的 8 bit。',
+'S22 X W',
+[['只计 Mini-LVDS 的 6 对数据和 1 对时钟，共几根导线？','7','12','14',2,'每对两根，(6 + 1) × 2 = 14。'],['在第 1 组数据中，D3 传什么？','R2','B1','G2',0,'按第 22 页的接口数据图，D3 承载第二个 RGB 数据槽的 R 分量。']]],
+['沿板子查线','为什么屏端 LV0 会接到芯片 TX3？',
+'沿一对信号从连接器追到芯片。分别记录逻辑编号、物理编号、P/N 极性。',
+'线序表 A1:B2 记录 MINI_LV0P 接 TX3N，配对的负端接 TX3P。这个例子同时出现了通道编号变化和极性对调。实际板上要用原理图或连通关系再确认。|通道交换解决哪路数据去哪个引脚，PN 反向解决一对差分线的极性。像素重排决定发送什么内容。三者分开核查，避免重复补偿。|再看 STV1 对应的 TCON1 和 TP 对应的 TCON7。PINMUX_REG 决定引脚选什么功能，时序模块决定输出什么波形。核对 IO 时沿完整链路检查。',
+'不用第一对的答案，查 LV2、LV5 和时钟的 TX 号及 P/N。再从线序表找到 TP 穿过哪个主芯片引脚。',
+'表中 LV2 对 TX1，LV5 对 TX5，LCK 对 TX0，三对均记录了 P/N 对调。TP 在 P1，标为 TCON7。先核实已有的软件补偿，再决定是否需要调整。',
+'W X G27',
+[['屏端 LV0P 接 TX3N，能直接推出还要再翻转一次吗？','能，立刻翻转','不能，要检查已有补偿','必须换屏',1,'板上接法和当前寄存器补偿必须一起核对。'],['有一路数据编号错接，优先检查哪一类信息？','帧率','背光电流','线序和通道映射',2,'先确认端到端的对应关系。']]],
+['读懂时间单位','16.67 ms、14.81 μs 和 4.94 μs 都是怎么来的？',
+'在每个数字后写清它表示一帧、一条视频行，还是一次 Gate 扫描间隔。',
+'第 19 页的条件为 H-total 2200、V-total 1125、60 Hz。有效图像是 1920 × 1080，额外的计数用于消隐等时序。2200 × 1125 × 60 = 148.5 MHz，和 PANEL 第 14 行一致。这是视频像素时钟。|一帧约 16.67 ms。除以总行数 1125，得到每条视频行约 14.81 μs。再按本屏三次扫描划分，得到 4.938 μs。第 20 页 GOA 表的 1H 对应约 4.94 μs。|T4 标为 8H，按规格书四舍五入后的 4.94 μs 估算为 39.52 μs。区分周期和高电平持续时间，后者 T3 是 0.4 × 8H。',
+'先自己推算 1H、T3、T4，再与时序测试表 T3～T5 对照。在相同总行数、60 Hz、1D1G 的假想屏上重新算 1H。',
+'本屏约 4.94、15.808、39.52 μs。假想屏若每视频行选通一次，则约 14.81 μs。使用未取整的 1H 会有微小尾数差异。',
+'S19 S20 T X',
+[['算一条视频行的总时间，用哪个行数？','1125','1080','1920',0,'应计入垂直消隐时间。'],['本屏 T4 的 8H 约为多少？','118.5 μs','39.52 μs','8 ms',1,'这里 H 采用 GOA 表中的 4.94 μs。']]],
+['看懂波形边沿','测到 9.98 μs，就能确认 T2 正确吗？',
+'先找两条信号，再找起点和终点，最后读数字。',
+'上升沿指低到高，下降沿指高到低。脉宽通常量同一脉冲两个边沿之间的时间，周期量相邻重复脉冲的同类边沿。相位关系还需要选定参考信号。|规格书第 19 页图和第 20 页表均把 T2 定义为 STV 上升沿到 CK1 上升沿，标称 9.88 μs。测试表 B3 却写 STV falling，E3 记了 9.98 μs。文字冲突可以确认，实际量了哪个沿需要看原始波形和测点极性。|T7 为相邻 TP 脉冲的周期约 4.94 μs，T8 为高电平宽度 0.3 μs。STV 用于启动扫描，CK 推进扫描，TP 控制列数据更新。主芯片输出与电平转换后的信号可能有极性或相位差异。',
+'参照第 19 页，用两条水平线画出 STV 与 CK1。标出 T1、T2。假设 STV 上升时为 0，标称的 CK1 首次上升和 STV 下降哪个先发生？',
+'CK1 在 9.88 μs 先上升，STV 在 24.7 μs 下降。若用 STV 下降沿，就换了参考事件。9.98 与 9.88 相差 0.10 μs，不能在缺少容差、测点和原始波形时直接判定合格或不合格。',
+'S19 S20 T G32',
+[['T2 应优先依据哪一组边沿复核？','STV 下降到 CK1 上升','同一个 CK1 两次上升','STV 上升到 CK1 上升',2,'规格书图表相互印证。还要确认实际探测点的极性。'],['TP 高电平宽度对应哪项？','T8','T7','T4',0,'T7 是 TP 周期，T8 才是本表的 TP 高电平宽度。']]],
+['供电和上电顺序','能不能拿另一块 43 英寸屏的电压直接用？',
+'只做资料核对。用屏型号、版本、连接器和符号四项确认自己看对了列。',
+'电压对照表 N～P 列对应 ST4251B05-2 Ver2.2/2.4。规格书第 9 页列出直流电压和纹波，17～18 页说明上下电顺序。VDD 为数字供电，VAA 供模拟电路，VGHF 与 VGL 参与行选通和关断。VCOM 是公共电极参考，Gamma 参考影响灰阶。|例如 VGHF 的典型值为 30 V，规格范围 29.4～30.6 V。VGL 典型值为 −10 V。正负号、参考地和实际测试点都很重要。直流电压、峰峰值纹波和上电先后要分别验证。|初学阶段只标图、看记录。电视电源一次侧存在市电危险，带电探测需受过训练并确认隔离、探头额定值、接地与测点。不要任意夹地、短接保护、带电插拔屏线或试调 VCOM。',
+'在规格书找出 VAA、VDD、VGL 的最小、典型、最大值。再画出电源、有效数据、扫描信号、背光的时序关系。标出重叠区间，别强行排成无重叠的四步。',
+'依次为 VAA 15.94 / 16.24 / 16.54 V，VDD 3.00 / 3.30 / 3.60 V，VGL −10.3 / −10 / −9.7 V。再看第 18 页注释，背光点亮前各信号应已稳定。以对应版本规格书及厂商确认条件为准。',
+'S9 S17 S18 V',
+[['直流电压在范围内，能否证明上电顺序正确？','能','不能，还要看各路随时间的变化','只查 VCOM 即可',1,'静态读数不能说明先后顺序与纹波。'],['发现同尺寸的另一款屏用了不同 VGH，应该怎么办？','先按较高值试','取平均值','按准确型号、版本和测点复核',2,'尺寸相同并不保证电气条件相同。']]],
+['行缓存与读取','320 为什么恰好等于 1920 除以 6？',
+'先给每个除数命名。算完后，换一组参数验证自己是否理解。',
+'行缓存 LB 暂存一行数据。读起点决定从哪里取，扫描方向决定按哪一方向取，读长度约束取多少。COMBO 第 89、91～100 行分别涉及方向、长度、分区标识和起点。|对照第 7、8、127、132 行。本例是单端口、三次 Gate 扫描、内部一拍两个像素当量。基础计数为 1920 ÷ 1 ÷ 3 ÷ 2 = 320。等价地，每次扫描有 1920 个有效颜色分量，每组放 6 个，所以有 320 组。|这个计算只估算有效负载。内部时钟拍、线上单个 bit 时间和寄存器编码要分开看。指南 3.5.3 的示例用另一种屏，计数转换不能直接照抄。',
+'试算一块假想的 3840 宽、6 个等宽 Port、1D2G、每拍两个像素当量的屏。先做笔算，再用下方模型逐项修改。',
+'每个 Port 负责 640 个像素，均分两次扫描、每拍两个像素当量，得到每次每端口 160 个基础计数。若某个字段明确规定 N−1 编码，且无其他开销，才会写 159。',
+'X G56',
+[['哪个条件把本屏的 640 进一步变成 320？','三次 Gate 扫描','每拍两个像素当量','60 Hz',1,'640 是已经考虑三次扫描之后的结果。'],['只改为每拍一个像素当量，其他条件不变，理论有效拍数是多少？','640','320','160',0,'每拍处理量减半，拍数加倍。']]],
+['边缘补位与故障','为什么六路共用一个端口，却可能只有一路异常？',
+'用两种补位方式比较首尾两组。把推测与已经验证的事实分开。',
+'Dummy 是为满足排列要求而加入的占位分量。指南 3.5.4 的示例中，首尾合计补六个，行首放五个时行尾补一个。你的 COMBO 第 140～145 行是 6、5 交替。实际排列还要结合反扫和子像素交换。|假设有 12 个有效分量，每组六个。首补五、尾补一时，末组有五个有效分量和一个占位。假如只把最后一个槽位误判为有效，其他五个槽位仍然正确。整组被截断时可能影响多路。这两种机制要区分。|旧版 COMBO F91 / F95 为 321 / 320，修正版为 320 / 321。厂商说明该配置要满足公共长度不小于端口长度。公共字段备注含“减 1 配置”。无法据此确定多出的 1 的硬件原因，或出错的物理线号。',
+'把屏规格书第 22 页上方的 961CH、960CH 与下方六路接口图分开读。写一句已证实的结论和一句还要向厂商确认的问题。',
+'已证实的是两版长度字段互换，修正版符合厂商给出的约束。待确认的是两个字段分别用什么计数单位、是否减一、补点在哪一步进入计数。961 + 960 的结构信息不能单独推出多出一拍。',
+'X O G58 S22',
+[['能否把公共长度设为子长度加一当成所有屏的规则？','能','只要是 1080p 就能','不能，需要对应芯片的字段定义',2,'不等式没有规定固定差值，也没有给出完整编码规则。'],['只看到一路波形异常，能确定就是 D5 坏了吗？','不能，还需波形、映射、复现条件','能，末路一定是 D5','能，最后必然是物理 TX5',0,'边界是数据位置，实际引脚受扫描、打包和通道映射影响。']]],
+['从表格到验证','怎样证明修改只影响了自己想改的地方？',
+'先做离线版本核对，再计划实机验证。',
+'保留已知可用的表格、bin、板号、面板完整后缀和工具版本。PANEL 管基本信息，PINMUX_REG 管管脚复用，COMBO 包含端口、行缓存和输出相关设置，MiniLVDS 管接口细节，NOR_CTG_2D 包含时序脉冲。|对比新旧表时记下工作表、字段、地址、位段、进制和改动理由。这个案例的两项是厂商配套修正，作为一组变更验证。不要为了“一次一项”故意制造冲突。|工具生成 bin 后，先核对目标版本和字段。实机还要确认加载了预期版本。纯色看大面积颜色，单像素边框看裁切，编号色条看次序，灰阶看亮度连续性。单一图案很难区分所有原因。',
+'写一张验证记录，包含版本、输入条件、测试图、预期、观察、剩余疑问。说明为什么纯白画面正常仍然要看彩条。',
+'纯白的 RGB 相同，交换红蓝可能仍然是白色。用纯红、纯蓝再加带编号的彩条，分开判断颜色和空间顺序。记录冷启动、重启和稳定运行的复现情况。',
+'X O G13',
+[['旧版与新版应核对哪一组长度字段？','PANEL D7 和 D8','COMBO F91 和 F95','PINMUX_REG F7 和 F8',1,'分别是 PORT0 长度与公共最大长度。'],['验证红蓝交换时哪组图案最有区分度？','纯白和纯黑','两张相同的灰图','纯红与纯蓝',2,'中性灰的 R、G、B 相等，交换分量可能看不出差别。']]],
+['独立排查','拿到另一块屏，能独立交出什么？',
+'合上前面的答案，用一张纸完成下面的迁移练习。',
+'假想面板为 3840 × 2160，60 Hz，V-total 2250，四个等宽端口，1D2G，内部每拍两个像素当量。先画数据与扫描两条路径，再算每端口有效宽度、每帧有效 Gate 数、视频行时间、单次扫描间隔、基础读取拍数。|场景 A，所有信号源在同一边缘有异常。先记录精确位置、宽度、奇偶行规律，查缩放和过扫描，再比较编号边框与内部测试图。内部图也异常会提高公共下游环节的排查优先级，但要先知道测试图从哪里插入。|场景 B，只有第一次冷开机异常。把供电爬升、复位、数据和扫描开始时刻列入候选，比较冷启动和热启动记录。不要凭“竖线”“黑屏”一个词决定寄存器。',
+'独立列出两种可能原因，并为每个原因写一个能推翻它的观察结果。最后列出还缺少哪些资料才能给出实际写入值。',
+'每端口 960 像素，4320 个有效 Gate。视频行时间约 7.407 μs，单次约 3.704 μs，基础读取 240 拍。实际配置还需要该平台字段定义、映射、补位和扫描要求。例：若关闭过扫描后边框恢复，优先查裁切。若核对加载版本后内部图与外部图位置相同，可降低单一输入源故障的优先级。',
+'G66 G67',
+[['按题设每端口、每次扫描需要多少基础拍？','240','480','960',0,'3840 ÷ 4 ÷ 2 ÷ 2 = 240。'],['什么最能说明已经掌握基础？','记住 320 和 321','独立画路径、推算、查证并设计区分原因的实验','点亮一次就算完成',1,'下一块屏的参数会变，验证方法可以复用。']]]
+];
+const $=q=>document.querySelector(q),key='v352.study.st4251.v1';
+let data={cur:0,ans:{},notes:{},miss:{}},available=true;
+try{const s=JSON.parse(localStorage.getItem(key));if(s&&lessons[s.cur]&&s.ans&&s.notes&&s.miss)data=s}catch(e){available=false}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data))}catch(e){available=false}
+ $('#saves').textContent=available?'进度和笔记仅保存在当前浏览器，换文件位置后可能需重新记录。每课先做纸上练习，次日合上资料复述。':'当前环境不能保存进度，请另存笔记。'
+}
+function menu(){
+ let count=0;
+ $('nav').innerHTML='';$('#select').innerHTML='';
+ lessons.forEach((l,i)=>{
+ let hits=l[7].filter((q,k)=>data.ans[i+'-'+k]===q[4]).length;
+ count+=hits;
+ let title=String(i+1).padStart(2,'0')+'　'+l[0];
+ let btn=document.createElement('button');btn.innerHTML=title+'<span>'+hits+'/2</span>';
+ if(i===data.cur)btn.setAttribute('aria-current','step');
+ btn.onclick=()=>go(i);$('nav').append(btn);
+ $('#select').add(new Option(title+'　'+hits+'/2',i,false,i===data.cur))
+ });
+ $('#score').textContent='已答对 '+count+' / 24 题';$('#progress').value=count;
+ $('#review').textContent='复习错题记录（'+Object.keys(data.miss).length+'）';
+ $('#review').disabled=!Object.keys(data.miss).length
+}
+function wire(values,mark=-1){
+ return '<div class="wire">'+values.map((v,i)=>'<div class="'+(v==='补'?'blank ':'')+(mark===i?'mark':'')+'"><small>D'+i+'</small><b>'+v+'</b></div>').join('')+'</div>'
+}
+function lab(i){
+ if(![2,3,6,8,9].includes(i))return;
+ let host=$('#lab');host.className='lab';
+ if(i===8){
+ host.innerHTML='<strong>等宽分区 · 只计算有效负载</strong><div class="row">'+['行宽','端口','Gate 倍数','每拍像素当量'].map((label,j)=>'<label>'+label+' <select>'+[[1920,3840],[1,2,4,6],[1,2,3],[1,2]][j].map(v=>'<option '+(v===[1920,1,3,2][j]?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('')+'</div><output aria-live="polite"></output>';
+ host.onchange=()=>{let [w,p,g,c]=Array.from(host.querySelectorAll('select'),s=>+s.value),n=w/p/g/c;host.querySelector('output').textContent=w/p+' 像素 / 端口　→　'+(Number.isInteger(n)?n+' 拍 / 端口 / 扫描':'不能整除，需要另查填充或对齐要求')};host.onchange();return
+ }
+ const labels={2:['步骤 1','2','3','4','5','6'],3:['第 1 组','第 2 组','第 3 组'],6:['T1　脉宽','T2　起点与终点'],9:['首补 6，尾补 0','首补 5，尾补 1']}[i];
+ host.innerHTML='<div class="row">'+labels.map(x=>'<button>'+x+'</button>').join('')+'</div><div id="demo" aria-live="polite"></div>';
+ const buttons=[...host.querySelectorAll('button')];
+ function show(k){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));
+ let h='';
+ if(i===2){
+ for(let n=0;n<2;n++)h+='<div class="step"><small>图像行 '+(n+1)+'</small>'+[0,1,2].map(j=>{const diff=k-(n*3+j);return '<div class="'+(diff>0?'done':diff===0?'now':'')+'">'+'ABC'[j]+(diff===0?' 写入':diff>0?' 保持':' 等待')+'</div>'}).join('')+'</div>';
+ h+='<small>有效扫描位置 G'+(k+1)+'　·　顺序示意</small>'
+ }
+ if(i===3)h=wire(Array.from('RGBRGB',(v,j)=>v+(k*2+1+Math.floor(j/3))))+'<small>PORT0　·　每格一个 8 bit 分量，六路同时传输</small>';
+ if(i===6){
+ let end=k===0?310:166;
+ h='<svg width="100%" viewBox="0 0 420 158" role="img" aria-label="STV 上升后 9.88 微秒 CK1 上升，24.7 微秒 STV 下降"><path d="M70 18H'+end+'V127H70Z" fill="#cce6dc"/><path fill="none" stroke="#225684" stroke-width="2.6" d="M42 70H70V40H310V70H407 M42 126H166V96H319.6V126H407"/><path d="M70 25V137 M'+end+' 25V137" stroke="#14624d" stroke-dasharray="4 3"/><g fill="#19383c" font-size="15"><text x="1" y="62">STV</text><text x="1" y="117">CK1</text><text x="70" y="15">'+(k===0?'T1　24.7 μs':'T2　9.88 μs')+'</text><text x="65" y="153">0</text><text x="147" y="153">9.88</text><text x="293" y="153">24.7 μs</text></g></svg><small>以 STV 上升为零点，按规格书标称值绘制。蓝线为示意波形。</small>'
+ }
+ if(i===9){
+ const slots=[...Array(6-k).fill('补'),...Array.from({length:12},(_,j)=>j+1),...Array(k).fill('补')];
+ for(let r=0;r<3;r++)h+=wire(slots.slice(r*6,r*6+6),r===2?5:-1);
+ h+='<small>示例中橙框标出末槽。真实 Lane 编号需结合映射和方向核实。</small>'
+ }
+ $('#demo').innerHTML=h
+ }
+ buttons.forEach((b,k)=>b.onclick=()=>show(k));show(i===9||i===6?1:0)
+}
+function go(i,scroll=true){
+ data.cur=i;let [topic,title,keyIdea,body,task,solution,materials,qs]=lessons[i];
+ menu();save();
+ $('#lesson').innerHTML='<div class="tag">第 '+(i+1)+' 课　/　'+topic+'</div><h2>'+title+'</h2><div class="key">'+keyIdea+'</div><p>'+body.split('|').join('</p><p>')+'</p><div id="lab"></div><h3>动手练习</h3><p>'+task+'</p><label class="muted" for="notes">我的推导、证据和疑问</label><textarea id="notes" placeholder="先凭自己的理解作答，再展开参考。"></textarea><details><summary>对照参考思路</summary><p>'+solution+'</p></details><h3>随堂自测</h3><div id="test"></div><div class="ref">本机原文　'+materials.split(' ').map(t=>{const [name,url]=refs[t[0]],pg=t.slice(1);return '<a target="_blank" rel="noopener" href="'+encodeURI(url)+(pg?'#page='+pg:'')+'">'+name+(pg?' p.'+pg:'')+'</a>'}).join('')+'<div class="muted">页码按 PDF 阅读器计。海思指南为 2019 年示例，寄存器细节以当前平台和厂商确认为准。</div></div><div class="bottom"><button id="prev">上一课</button><button class="go" id="next">'+(i===11?'回到第一课':'下一课 →')+'</button></div>';
+ $('#notes').value=data.notes[i]||'';$('#notes').oninput=e=>{data.notes[i]=e.target.value;save()};
+ lab(i);
+ qs.forEach((q,k)=>{
+ let id=i+'-'+k,b=document.createElement('section');b.innerHTML='<p>'+(k+1)+'. '+q[0]+'</p>'+q.slice(1,4).map((s,j)=>'<button class="answer">'+'ABC'[j]+'　'+s+'</button>').join('')+'<div class="feedback" aria-live="polite"></div>';
+ $('#test').append(b);
+ let buttons=[...b.querySelectorAll('button')],feedback=b.querySelector('.feedback');
+ function paint(){let j=data.ans[id],ok=j===q[4];buttons.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===j)));feedback.classList.toggle('pass',ok);feedback.textContent=j===undefined?'':(ok?'正确。':'再想想。')+q[5]}
+ buttons.forEach((x,j)=>x.onclick=()=>{data.ans[id]=j;if(j!==q[4])data.miss[id]=true;paint();save();menu()});paint()
+ });
+ $('#prev').disabled=i===0;$('#prev').onclick=()=>go(i-1);$('#next').onclick=()=>go((i+1)%lessons.length);
+ if(scroll)window.scrollTo(0,0)
+}
+$('#select').onchange=e=>go(+e.target.value);
+$('#review').onclick=()=>{
+ let ids=Object.keys(data.miss);
+ $('#lesson').innerHTML='<div class="tag">复习</div><h2>重新解释做错过的题</h2><p>先遮住答案，尝试说出理由。展开后对照，再回到对应课程重新作答。</p>';
+ for(const id of ids){
+ const [i,k]=id.split('-').map(Number),q=lessons[i][7][k],s=document.createElement('section');
+ s.innerHTML='<h3>第 '+(i+1)+' 课 · '+q[0]+'</h3><details><summary>查看答案和依据</summary>'+q[1+q[4]]+'。'+q[5]+'</details><button>回第 '+(i+1)+' 课重做</button>';s.querySelector('button').onclick=()=>{delete data.ans[id];go(i)};$('#lesson').append(s)
+ }
+ const back=document.createElement('button');back.className='go';back.textContent='返回刚才的课程';back.onclick=()=>go(data.cur);$('#lesson').append(document.createElement('hr'),back);window.scrollTo(0,0)
+};
+const start=Number(location.hash.slice(1));go(Number.isInteger(start)&&start>=1&&start<=12?start-1:data.cur,false)
+</script></html>

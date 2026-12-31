@@ -1,0 +1,12 @@
+/local-materials/
+*.bin
+*.xlsx
+*.xls
+*.pdf
+*.log
+*.key
+*.pem
+.env
+.DS_Store
+Thumbs.db
+__pycache__/
